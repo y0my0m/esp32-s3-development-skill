@@ -22,6 +22,10 @@ When auto-reset/upload fails, check the chosen connector and port first. For man
 
 For a serial log with no text, check baud rate, console selection, USB CDC setting, UART selection, and whether firmware reaches the print call. For a log that stops during boot, capture the full reset reason and panic/backtrace. Decode using the matching framework build and tool version; keep the complete raw log.
 
+Before opening a monitor, consider whether opening the port asserts DTR/RTS and resets the board. Use the framework monitor's supported no-reset behavior when preserving a running state matters. Identify a serial port from board/USB metadata or user confirmation; never choose the first glob match when several devices are connected.
+
+Only send serial commands when the running firmware documents a command protocol. Confirm the port and command's side effects first. Define framing (line ending, encoding, size limit), acknowledgement/error reply, timeout, and retry behavior; do not assume any ESP32 serial console accepts arbitrary strings. Keep automated command loops bounded and monitor the response.
+
 ## Pin planning
 
 Make a pin table with columns for GPIO, board header label, current board connection, chip special function, direction/electrical level, and conflict status. Do not choose a pin from the SoC GPIO count alone: some pins may not be routed, or may be committed to onboard hardware.

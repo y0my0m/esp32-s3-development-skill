@@ -7,6 +7,8 @@ description: Develop, debug, and review firmware or hardware integrations for Es
 
 Use this skill for ESP32-S3 firmware, peripheral, board bring-up, build, flashing, USB, memory, and debugging work.
 
+Classify the request as implementation, review, debugging, or bring-up so the response uses the right evidence and checks. Read [firmware-engineering.md](references/firmware-engineering.md) for code-specific work.
+
 ## Choose the framework
 
 - First inspect the project for its established framework (`idf_component.yml`, `CMakeLists.txt`, `sdkconfig`, Arduino `.ino` files, `platformio.ini`, and existing source conventions). Preserve a clear existing choice.
@@ -39,6 +41,7 @@ Use this skill for ESP32-S3 firmware, peripheral, board bring-up, build, flashin
 ## References
 
 - Read [bring-up-and-diagnostics.md](references/bring-up-and-diagnostics.md) for common S3-specific hardware and firmware failure paths.
+- Read [firmware-engineering.md](references/firmware-engineering.md) for implementation, review, debugging, concurrency, logs, and dependency compatibility.
 - Read [local-source-discovery.md](references/local-source-discovery.md) to find and use any board files, SDKs, and examples supplied with a consumer's project.
 - Read [official-sources.md](references/official-sources.md) for the research workflow, authoritative docs by topic, and version guidance. This index is a starting point, not a complete or permanently current answer: search local files and live official docs for missing or changed information.
 - Use `scripts/inspect_esp32s3.py` only with a confirmed ESP32-S3 serial port. Use `scripts/fetch_esp32s3_docs.py` to save an explicit, version-labeled offline bundle.

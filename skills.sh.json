@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Embedded Systems",
+      "description": "Firmware and board development for Espressif ESP32-S3 devices.",
+      "skills": ["esp32-s3-development"]
+    }
+  ]
+}

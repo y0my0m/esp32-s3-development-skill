@@ -13,18 +13,24 @@ It supports ESP-IDF, Arduino-ESP32, and existing PlatformIO/component workflows.
 
 ## Install through any agent
 
+The simplest agent-neutral install is through the [Skills CLI](https://www.skills.sh/docs/cli):
+
+```sh
+npx skills add y0my0m/esp32-s3-development-skill
+```
+
 Copy this prompt into an agent that can access files and install skills on your machine:
 
 ```text
 Install the ESP32-S3 Development skill from this repository:
 https://github.com/y0my0m/esp32-s3-development-skill
 
-Determine the skill installation location supported by this agent and this machine. If you are unsure, check the agent's current official documentation. Keep the skill folder named `esp32-s3-development`, and copy its `SKILL.md`, `references/`, and `scripts/` together so links and helper scripts work. Use a personal location if the user wants it available across projects, or a project-local location if they want it only in the current repository.
+If the Skills CLI is available, install it with `npx skills add y0my0m/esp32-s3-development-skill`. Otherwise determine the skill installation location supported by this agent and this machine. If you are unsure, check the agent's current official documentation. Keep the skill folder named `esp32-s3-development`, and copy its `SKILL.md`, `references/`, and `scripts/` together so links and helper scripts work. Use a personal location if the user wants it available across projects, or a project-local location if they want it only in the current repository.
 
 Before changing files, check whether that destination already has an `esp32-s3-development` skill. Do not overwrite an existing skill without showing me the difference and asking first. During installation, only download/copy the skill files; do not run the esptool probe, connect to hardware, or download the documentation bundle. Verify that `SKILL.md` and both reference and script folders are present, then report the install path. If you cannot access this repository or write to the skill directory, give me the exact manual steps instead.
 ```
 
-The repository must be accessible to the agent's GitHub account. If it is private, grant access or make it public before using the prompt with another user.
+The repository is public, so it can be installed by any user with the Skills CLI or an agent that can access GitHub.
 
 ## Read connected-device information
 
@@ -55,7 +61,9 @@ Use the exact framework release from the project. Use `--framework arduino` or `
 - `SKILL.md` — framework selection and core operating instructions
 - `references/official-sources.md` — research workflow and official topic index
 - `references/bring-up-and-diagnostics.md` — hardware and firmware troubleshooting guide
+- `references/firmware-engineering.md` — implementation, review, and debugging checklist
 - `references/local-source-discovery.md` — local project and board-material discovery
 - `scripts/inspect_esp32s3.py` — read-only esptool hardware probe
 - `scripts/fetch_esp32s3_docs.py` — versioned official documentation fetcher
 - `agents/openai.yaml` — skill UI metadata
+- `skills.sh.json` — skills.sh grouping metadata
