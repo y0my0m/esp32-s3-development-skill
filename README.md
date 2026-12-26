@@ -23,6 +23,33 @@ cp -R agents references scripts ~/.codex/skills/esp32-s3-development/
 
 Use `$esp32-s3-development`, or let Codex select it for a relevant task.
 
+## Install for Claude Code
+
+Claude Code discovers personal skills under `~/.claude/skills/<skill-name>/SKILL.md` and project skills under `.claude/skills/<skill-name>/SKILL.md`. From the cloned repository root, install it for your user:
+
+```sh
+mkdir -p ~/.claude/skills/esp32-s3-development
+cp SKILL.md ~/.claude/skills/esp32-s3-development/
+cp -R agents references scripts ~/.claude/skills/esp32-s3-development/
+```
+
+For only the current project, copy those files to `.claude/skills/esp32-s3-development/` instead. In Claude Code, invoke it with `/esp32-s3-development` or let Claude select it when relevant. See [Claude Code Skills](https://code.claude.com/docs/en/skills) for current behavior.
+
+## Install with another agent
+
+Copy this prompt into an agent that can access files and install skills on your machine:
+
+```text
+Install the ESP32-S3 Development skill from this repository:
+https://github.com/y0my0m/esp32-s3-development-skill
+
+Use the skill installation location supported by this agent. Keep the skill folder named `esp32-s3-development`, and copy its `SKILL.md`, `references/`, and `scripts/` together so the links and helper scripts work. If the agent is Codex, use `~/.codex/skills/esp32-s3-development/`. If it is Claude Code, use `~/.claude/skills/esp32-s3-development/` for a personal install or `.claude/skills/esp32-s3-development/` for this project.
+
+Before changing files, check whether that destination already has an `esp32-s3-development` skill. Do not overwrite an existing skill without showing me the difference and asking first. During installation, only download/copy the skill files; do not run the esptool probe, connect to hardware, or download the documentation bundle. Verify that `SKILL.md` and both reference and script folders are present, then report the install path. If you cannot access this repository or write to the skill directory, give me the exact manual steps instead.
+```
+
+The repository must be accessible to the agent's GitHub account. If it is private, grant access or make it public before using the prompt with another user.
+
 ## Read connected-device information
 
 Install/use the esptool version belonging to the active framework environment, identify the correct ESP32-S3 serial port, then run:
