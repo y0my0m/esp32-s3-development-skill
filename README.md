@@ -1,50 +1,77 @@
-# ESP32-S3 Development skill
+<p align="center">
+  <img src="assets/esp32-s3-skill-banner.svg" alt="ESP32-S3 Development Skill: portable firmware guidance for any AI agent" width="100%">
+</p>
 
-A portable agent skill for developing, debugging, and reviewing firmware and board integrations for Espressif ESP32-S3 hardware.
+<p align="center">
+  <a href="https://skills.sh/y0my0m/esp32-s3-development-skill/esp32-s3-development"><img alt="Listed on skills.sh" src="https://img.shields.io/badge/skills.sh-listed-6e56cf?style=flat-square"></a>
+  <a href="https://github.com/y0my0m/esp32-s3-development-skill"><img alt="Public GitHub repository" src="https://img.shields.io/badge/GitHub-public-181717?style=flat-square&logo=github"></a>
+  <img alt="ESP32-S3" src="https://img.shields.io/badge/target-ESP32--S3-e7352c?style=flat-square">
+  <img alt="ESP-IDF and Arduino" src="https://img.shields.io/badge/frameworks-ESP--IDF%20%7C%20Arduino-00979d?style=flat-square">
+</p>
 
-It supports ESP-IDF, Arduino-ESP32, and existing PlatformIO/component workflows. When the project does not reveal the framework, it asks whether to use ESP-IDF or Arduino before framework-dependent changes.
+# ESP32-S3 Development Skill
 
-## Features
+Practical, source-backed ESP32-S3 help for **any AI agent that supports Agent Skills**. Use it to build, review, debug, and bring up real ESP32-S3 projects while keeping the user's board, framework, and installed tool versions in view.
 
-- Researches current, target-specific Espressif documentation and searches local SDK/examples.
-- Checks the exact board/module and warns about S3 pin, USB, flash, PSRAM, and boot-strap differences.
-- Includes read-only esptool discovery for silicon revision/features, SPI flash identification, and security summary.
-- Can download a version-labeled offline bundle of official S3, ESP-IDF/Arduino, esptool, errata, and confirmed module docs. A manifest records source URLs and SHA-256 hashes.
+## Install
 
-## Install through any agent
-
-The simplest agent-neutral install is through the [Skills CLI](https://www.skills.sh/docs/cli):
+The [Skills CLI](https://www.skills.sh/docs/cli) can install the skill into the current agent's skill folder:
 
 ```sh
-npx skills add y0my0m/esp32-s3-development-skill
+npx skills add y0my0m/esp32-s3-development-skill --skill esp32-s3-development
 ```
 
-Copy this prompt into an agent that can access files and install skills on your machine:
+To install it for every agent supported by the CLI on this machine, add `--agent '*'`:
+
+```sh
+npx skills add y0my0m/esp32-s3-development-skill --skill esp32-s3-development --agent '*'
+```
+
+Or paste this into an agent that can access GitHub and install skill files:
 
 ```text
-Install the ESP32-S3 Development skill from this repository:
+Install the ESP32-S3 Development skill from:
 https://github.com/y0my0m/esp32-s3-development-skill
 
-If the Skills CLI is available, install it with `npx skills add y0my0m/esp32-s3-development-skill`. Otherwise determine the skill installation location supported by this agent and this machine. If you are unsure, check the agent's current official documentation. Keep the skill folder named `esp32-s3-development`, and copy its `SKILL.md`, `references/`, and `scripts/` together so links and helper scripts work. Use a personal location if the user wants it available across projects, or a project-local location if they want it only in the current repository.
+Use `npx skills add y0my0m/esp32-s3-development-skill --skill esp32-s3-development` when the Skills CLI is available. Otherwise use the skill format and installation locations supported by this agent, checking its current official documentation if needed. Keep the folder named `esp32-s3-development` and copy SKILL.md, references/, and scripts/ together so the links and helpers remain usable.
 
-Before changing files, check whether that destination already has an `esp32-s3-development` skill. Do not overwrite an existing skill without showing me the difference and asking first. During installation, only download/copy the skill files; do not run the esptool probe, connect to hardware, or download the documentation bundle. Verify that `SKILL.md` and both reference and script folders are present, then report the install path. If you cannot access this repository or write to the skill directory, give me the exact manual steps instead.
+Before writing, check whether that skill already exists at the chosen destination. If it does, show the differences and ask before replacing it. Install only the skill files; do not connect to a board, run esptool, or download documentation as part of installation. Confirm the installed path and that the supporting files are present. If installation is unavailable, give me concise manual steps.
 ```
 
-The repository is public, so it can be installed by any user with the Skills CLI or an agent that can access GitHub.
+## What it helps with
 
-## Read connected-device information
+| Work | What the skill checks |
+| --- | --- |
+| Choose a framework | Detects the existing project setup. If it is unclear, asks whether to use **ESP-IDF** or **Arduino** before framework-specific changes. |
+| Identify the hardware | Separates chip facts from board wiring; checks module markings, schematic, flash, PSRAM, USB, and pin constraints. |
+| Build and edit firmware | Preserves the project's conventions, dependencies, SDK version, memory requirements, and peripheral ownership. |
+| Debug and bring up | Follows evidence from logs, ports, reset behavior, USB mode, boot straps, and relevant errata. |
+| Inspect a connected chip | Runs a read-only, version-matched esptool probe for chip revision/features, SPI flash, and security summary. |
+| Work offline | Downloads a version-labeled bundle of official documentation with source URLs and SHA-256 hashes in a manifest. |
 
-Install/use the esptool version belonging to the active framework environment, identify the correct ESP32-S3 serial port, then run:
+The skill does not guess board wiring from the ESP32-S3 chip name. For an exact pin or memory decision, it looks for the board schematic and module documentation. When live or local details are missing, it searches official sources and project files and states what remains unknown.
+
+## Framework choice
+
+The skill keeps an established project workflow. If neither the project nor the request makes the framework clear, it asks:
+
+> Do you want **ESP-IDF** or **Arduino** for this ESP32-S3 work?
+
+It also understands PlatformIO and Arduino as an ESP-IDF component, and follows those existing configurations instead of suggesting a migration.
+
+## Hardware probe
+
+After identifying and confirming the correct serial port, an agent can collect chip and flash details with the bundled read-only script:
 
 ```sh
 python3 scripts/inspect_esp32s3.py --port PORT --out reports/esp32s3-probe.txt
 ```
 
-The probe reads chip, flash, and security summary information. It resets the device into its ROM loader and returns it to the application after each query. It never writes flash or burns eFuses. It cannot identify board wiring, module suffix, external PSRAM population, or the SDK version compiled into the running firmware; check module markings, schematics, project files, or app-level version output for those.
+The probe enters the ROM loader and resets the board back to its app, so it can interrupt active use. It does not write flash or burn eFuses. esptool cannot determine board routing, the exact module suffix, whether external PSRAM is populated, or the SDK version built into running firmware; the skill checks those from markings, schematics, project configuration, and app-level reporting.
 
-## Download official documentation
+## Versioned offline documentation
 
-For example, after confirming a WROOM-1 module and a project on ESP-IDF v6.1.1:
+Choose the release from the project configuration and confirm the module before fetching its docs. Example:
 
 ```sh
 python3 scripts/fetch_esp32s3_docs.py \
@@ -54,16 +81,20 @@ python3 scripts/fetch_esp32s3_docs.py \
   --module wroom-1
 ```
 
-Use the exact framework release from the project. Use `--framework arduino` or `both` for Arduino docs. The script downloads official source pages and documents; HTML snapshots do not mirror linked pages or styles. It writes a manifest with requested and resolved URLs, file sizes, and SHA-256 hashes.
+Use `--framework arduino` or `both` for Arduino documentation. The fetcher records requested and resolved URLs, file sizes, and SHA-256 hashes. HTML snapshots do not mirror linked pages or styles. If the exact release is unknown, the skill labels the bundle as current stable instead of presenting it as project-matched.
 
-## Contents
+## Project contents
 
-- `SKILL.md` — framework selection and core operating instructions
-- `references/official-sources.md` — research workflow and official topic index
-- `references/bring-up-and-diagnostics.md` — hardware and firmware troubleshooting guide
-- `references/firmware-engineering.md` — implementation, review, and debugging checklist
-- `references/local-source-discovery.md` — local project and board-material discovery
-- `scripts/inspect_esp32s3.py` — read-only esptool hardware probe
-- `scripts/fetch_esp32s3_docs.py` — versioned official documentation fetcher
-- `agents/openai.yaml` — skill UI metadata
-- `skills.sh.json` — skills.sh grouping metadata
+- [`SKILL.md`](SKILL.md) — framework choice, board discovery, implementation workflow, and safety boundaries
+- [`references/official-sources.md`](references/official-sources.md) — research pointers to Espressif docs and versioned sources
+- [`references/bring-up-and-diagnostics.md`](references/bring-up-and-diagnostics.md) — board, USB, upload, serial, and boot troubleshooting
+- [`references/firmware-engineering.md`](references/firmware-engineering.md) — implementation, review, logging, concurrency, and debugging guidance
+- [`references/local-source-discovery.md`](references/local-source-discovery.md) — finding board files, installed SDKs, and examples in a consumer project
+- [`scripts/inspect_esp32s3.py`](scripts/inspect_esp32s3.py) — read-only esptool hardware probe
+- [`scripts/fetch_esp32s3_docs.py`](scripts/fetch_esp32s3_docs.py) — versioned official documentation fetcher
+
+## Links
+
+- [Install page on skills.sh](https://skills.sh/y0my0m/esp32-s3-development-skill/esp32-s3-development)
+- [Espressif ESP32-S3 documentation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/)
+- [Report an issue](https://github.com/y0my0m/esp32-s3-development-skill/issues)
