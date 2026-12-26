@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
 
 
 IDF_PAGES = (
@@ -117,6 +118,7 @@ def main() -> int:
     }
     files: list[dict[str, str | int]] = []
     failures: list[dict[str, str]] = []
+    unreachable_hosts: set[str] = set()
 
     jobs: list[tuple[str, Path]] = [(url, out / name) for name, url in STATIC_DOCS.items()]
     if args.framework != "none":
@@ -139,6 +141,11 @@ def main() -> int:
     interrupted = False
     try:
         for index, (url, destination) in enumerate(jobs, start=1):
+            host = urlsplit(url).netloc
+            if host in unreachable_hosts:
+                failures.append({"url": url, "error": "skipped after an earlier connection failure to this host"})
+                print(f"[{index}/{len(jobs)}] skipped {url} (host already unreachable)", file=sys.stderr, flush=True)
+                continue
             try:
                 entry = fetch(url, destination, args.timeout)
                 entry["path"] = str(Path(entry["path"]).relative_to(out))
@@ -147,6 +154,8 @@ def main() -> int:
             except (HTTPError, URLError, TimeoutError, OSError) as exc:
                 failure = {"url": url, "error": str(exc)}
                 failures.append(failure)
+                if not isinstance(exc, HTTPError):
+                    unreachable_hosts.add(host)
                 print(f"[{index}/{len(jobs)}] failed {url}: {exc}", file=sys.stderr, flush=True)
             time.sleep(0.05)
     except KeyboardInterrupt:
