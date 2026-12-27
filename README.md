@@ -47,6 +47,7 @@ Before writing, check whether that skill already exists at the chosen destinatio
 | Build and edit firmware | Preserves the project's conventions, dependencies, SDK version, memory requirements, and peripheral ownership. |
 | Debug and bring up | Follows evidence from logs, ports, reset behavior, USB mode, boot straps, and relevant errata. |
 | Inspect a connected chip | Runs a read-only, version-matched esptool probe for chip revision/features, SPI flash, and security summary. |
+| Plan a framework upgrade | Identifies the resolved toolchain and dependencies, then checks official migration notes and ESP32-S3 compatibility before proposing version changes. |
 | Work offline | Downloads a version-labeled bundle of official documentation with source URLs and SHA-256 hashes in a manifest. |
 
 The skill does not guess board wiring from the ESP32-S3 chip name. For an exact pin or memory decision, it looks for the board schematic and module documentation. When live or local details are missing, it searches official sources and project files and states what remains unknown.
@@ -86,7 +87,7 @@ Use `--framework arduino` or `both` for Arduino documentation. The fetcher recor
 ## Project contents
 
 - [`SKILL.md`](SKILL.md) — framework choice, board discovery, implementation workflow, and safety boundaries
-- [`references/official-sources.md`](references/official-sources.md) — research pointers to Espressif docs and versioned sources
+- [`references/official-sources.md`](references/official-sources.md) — official source map, version discovery, and framework upgrade research
 - [`references/bring-up-and-diagnostics.md`](references/bring-up-and-diagnostics.md) — board, USB, upload, serial, and boot troubleshooting
 - [`references/firmware-engineering.md`](references/firmware-engineering.md) — implementation, review, logging, concurrency, and debugging guidance
 - [`references/local-source-discovery.md`](references/local-source-discovery.md) — finding board files, installed SDKs, and examples in a consumer project

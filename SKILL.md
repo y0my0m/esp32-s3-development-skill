@@ -15,6 +15,7 @@ Classify the request as implementation, review, debugging, or bring-up so the re
 - If the request or project does not establish the framework, ask the user whether they want **ESP-IDF** or **Arduino** before framework-dependent edits or setup. Continue any independent board or source inspection while waiting.
 - For PlatformIO or Arduino-as-an-ESP-IDF-component projects, keep the existing workflow and resolve framework details from the project configuration instead of migrating it.
 - Use the framework's matching versioned documentation and bundled tools. Avoid suggesting that users independently upgrade a framework-managed esptool.
+- Do not upgrade a framework or dependency as part of an ordinary feature/debug fix. If the user asks to upgrade, capture the current target, toolchain, dependencies, configuration, partition table, and build baseline; read the official migration guide and every relevant release note; check ESP32-S3 revision and component compatibility before changing project versions. Read [official-sources.md](references/official-sources.md#identify-versions-and-plan-framework-upgrades) for version discovery and upgrade research.
 
 ## Establish the actual hardware
 
