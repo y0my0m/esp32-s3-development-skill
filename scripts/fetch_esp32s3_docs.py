@@ -68,7 +68,7 @@ ERRATA_URL = "https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp3
 
 
 def fetch(url: str, destination: Path, timeout: float) -> dict[str, str | int]:
-    request = Request(url, headers={"User-Agent": "esp32-s3-development-skill-doc-fetcher/1.0"})
+    request = Request(url, headers={"User-Agent": "esp32-s3-development-doc-fetcher/1.0"})
     with urlopen(request, timeout=timeout) as response:
         body = response.read()
         final_url = response.geturl()
