@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="assets/esp32-s3-skill-banner.svg" alt="ESP32-S3 Development Skill: portable firmware guidance for any AI agent" width="100%">
+  <img src="assets/esp32-s3-skill-banner.svg" alt="ESP32-S3 Development: portable firmware guidance for any AI agent" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://skills.sh/y0my0m/esp32-s3-development-skill/esp32-s3-development"><img alt="Listed on skills.sh" src="https://img.shields.io/badge/skills.sh-listed-6e56cf?style=flat-square"></a>
-  <a href="https://github.com/y0my0m/esp32-s3-development-skill"><img alt="Public GitHub repository" src="https://img.shields.io/badge/GitHub-public-181717?style=flat-square&logo=github"></a>
+  <a href="https://skills.sh/y0my0m/esp32-s3-development/esp32-s3-development"><img alt="Listed on skills.sh" src="https://img.shields.io/badge/skills.sh-listed-6e56cf?style=flat-square"></a>
+  <a href="https://github.com/y0my0m/esp32-s3-development"><img alt="Public GitHub repository" src="https://img.shields.io/badge/GitHub-public-181717?style=flat-square&logo=github"></a>
   <img alt="ESP32-S3" src="https://img.shields.io/badge/target-ESP32--S3-e7352c?style=flat-square">
   <img alt="ESP-IDF and Arduino" src="https://img.shields.io/badge/frameworks-ESP--IDF%20%7C%20Arduino-00979d?style=flat-square">
 </p>
 
-# ESP32-S3 Development Skill
+# ESP32-S3 Development
 
 Practical, source-backed ESP32-S3 help for **any AI agent that supports Agent Skills**. Use it to build, review, debug, and bring up real ESP32-S3 projects while keeping the user's board, framework, and installed tool versions in view.
 
@@ -18,22 +18,22 @@ Practical, source-backed ESP32-S3 help for **any AI agent that supports Agent Sk
 The [Skills CLI](https://www.skills.sh/docs/cli) can install the skill into the current agent's skill folder:
 
 ```sh
-npx skills add y0my0m/esp32-s3-development-skill --skill esp32-s3-development
+npx skills add y0my0m/esp32-s3-development --skill esp32-s3-development
 ```
 
 To install it for every agent supported by the CLI on this machine, add `--agent '*'`:
 
 ```sh
-npx skills add y0my0m/esp32-s3-development-skill --skill esp32-s3-development --agent '*'
+npx skills add y0my0m/esp32-s3-development --skill esp32-s3-development --agent '*'
 ```
 
 Or paste this into an agent that can access GitHub and install skill files:
 
 ```text
 Install the ESP32-S3 Development skill from:
-https://github.com/y0my0m/esp32-s3-development-skill
+https://github.com/y0my0m/esp32-s3-development
 
-Use `npx skills add y0my0m/esp32-s3-development-skill --skill esp32-s3-development` when the Skills CLI is available. Otherwise use the skill format and installation locations supported by this agent, checking its current official documentation if needed. Keep the folder named `esp32-s3-development` and copy SKILL.md, references/, and scripts/ together so the links and helpers remain usable.
+Use `npx skills add y0my0m/esp32-s3-development --skill esp32-s3-development` when the Skills CLI is available. Otherwise use the skill format and installation locations supported by this agent, checking its current official documentation if needed. Keep the folder named `esp32-s3-development` and copy SKILL.md, references/, and scripts/ together so the links and helpers remain usable.
 
 Before writing, check whether that skill already exists at the chosen destination. If it does, show the differences and ask before replacing it. Install only the skill files; do not connect to a board, run esptool, or download documentation as part of installation. Confirm the installed path and that the supporting files are present. If installation is unavailable, give me concise manual steps.
 ```
@@ -96,6 +96,6 @@ Use `--framework arduino` or `both` for Arduino documentation. The fetcher recor
 
 ## Links
 
-- [Install page on skills.sh](https://skills.sh/y0my0m/esp32-s3-development-skill/esp32-s3-development)
+- [Install page on skills.sh](https://skills.sh/y0my0m/esp32-s3-development/esp32-s3-development)
 - [Espressif ESP32-S3 documentation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/)
-- [Report an issue](https://github.com/y0my0m/esp32-s3-development-skill/issues)
+- [Report an issue](https://github.com/y0my0m/esp32-s3-development/issues)
