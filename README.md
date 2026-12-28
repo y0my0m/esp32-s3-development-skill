@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/esp32-s3-skill-banner.svg" alt="ESP32-S3 Development: portable firmware guidance for any AI agent" width="100%">
+  <img src="assets/SVG%20Banner%20Create.svg" alt="ESP32-S3 Development: board-aware workflows from first flash to debugging" width="100%">
 </p>
 
 <p align="center">

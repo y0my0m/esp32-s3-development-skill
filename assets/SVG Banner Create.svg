@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">ESP32-S3 Development</title>
+  <desc id="desc">An editorial-style banner for ESP32-S3 development, with a hand-drawn vector illustration of a development board.</desc>
+  <defs>
+    <pattern id="paperGrain" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="2" r=".42" fill="#25312D" opacity=".10"/>
+      <circle cx="5" cy="6" r=".32" fill="#25312D" opacity=".07"/>
+    </pattern>
+    <pattern id="boardHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path d="M0 0V8" stroke="#D7E4D5" stroke-width=".7" opacity=".12"/>
+    </pattern>
+  </defs>
+
+  <!-- Warm, quiet canvas -->
+  <rect width="1280" height="360" fill="#F2F0E8"/>
+  <rect width="1280" height="360" fill="url(#paperGrain)"/>
+  <path d="M0 24H1280" stroke="#D8D5CA" stroke-width="1"/>
+  <path d="M0 336H1280" stroke="#D8D5CA" stroke-width="1"/>
+
+  <!-- Small editorial marker -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="78" y="58" fill="#55716A" font-size="11" font-weight="700" letter-spacing="2.4">HARDWARE · FIRMWARE · FIELD NOTES</text>
+    <circle cx="58" cy="54" r="4" fill="#E66B42"/>
+  </g>
+
+  <!-- Typography: deliberately simple, open and legible -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="74" y="162" fill="#202925" font-size="76" font-weight="700" letter-spacing="-4.4">ESP32-S3</text>
+    <text x="79" y="211" fill="#49645D" font-size="27" font-weight="400" letter-spacing=".4">Development</text>
+    <path d="M80 239H144" stroke="#E66B42" stroke-width="4" stroke-linecap="round"/>
+    <text x="80" y="272" fill="#52615B" font-size="16" font-weight="400">Board-aware workflows, from first flash to debugging.</text>
+    <text x="80" y="315" fill="#718078" font-size="11" font-weight="700" letter-spacing="1.6">ESP-IDF</text>
+    <circle cx="151" cy="311" r="2" fill="#E66B42"/>
+    <text x="166" y="315" fill="#718078" font-size="11" font-weight="700" letter-spacing="1.6">ARDUINO</text>
+    <circle cx="252" cy="311" r="2" fill="#E66B42"/>
+    <text x="267" y="315" fill="#718078" font-size="11" font-weight="700" letter-spacing="1.6">PLATFORMIO</text>
+  </g>
+
+  <!-- Fine divider gives the composition an editorial spine -->
+  <path d="M615 48V311" stroke="#D5D2C7" stroke-width="1"/>
+  <path d="M615 68H635" stroke="#E66B42" stroke-width="2"/>
+
+  <!-- Technical callout, intentionally sparse -->
+  <g font-family="Arial, Helvetica, sans-serif" fill="#718078">
+    <text x="661" y="65" font-size="10" font-weight="700" letter-spacing="1.8">A BOARD, NOT JUST A CHIP</text>
+    <path d="M661 76H790" stroke="#C9C9BC" stroke-width="1"/>
+  </g>
+
+  <!-- Development board illustration; slight angle adds movement without effects -->
+  <g transform="translate(844 14) rotate(4 170 150)">
+    <!-- Board body -->
+    <rect x="15" y="23" width="330" height="276" rx="17" fill="#174E48" stroke="#123E39" stroke-width="2"/>
+    <rect x="15" y="23" width="330" height="276" rx="17" fill="url(#boardHatch)"/>
+
+    <!-- Mounting holes -->
+    <g fill="#F2F0E8" stroke="#A7B8A7" stroke-width="2">
+      <circle cx="34" cy="42" r="7"/><circle cx="326" cy="42" r="7"/>
+      <circle cx="34" cy="280" r="7"/><circle cx="326" cy="280" r="7"/>
+    </g>
+    <g fill="#174E48">
+      <circle cx="34" cy="42" r="2.5"/><circle cx="326" cy="42" r="2.5"/>
+      <circle cx="34" cy="280" r="2.5"/><circle cx="326" cy="280" r="2.5"/>
+    </g>
+
+    <!-- Antenna and radio section -->
+    <rect x="116" y="35" width="128" height="43" rx="4" fill="#D3D5C9" stroke="#AAB2A5" stroke-width="1.2"/>
+    <path d="M130 66V46h8v14h8V46h8v14h8V46h8v14h8V46h8v14h8V46h8v14h8V46h8v20" fill="none" stroke="#64766B" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M130 72H230" stroke="#8B998C" stroke-width="1"/>
+
+    <!-- RF module shield -->
+    <rect x="91" y="91" width="180" height="123" rx="8" fill="#C9CEC4" stroke="#E2E4D9" stroke-width="1.5"/>
+    <rect x="100" y="100" width="162" height="105" rx="4" fill="#B8C1B7" stroke="#929F94" stroke-width="1"/>
+    <path d="M109 111H253M109 194H253" stroke="#8D9C91" stroke-width="1"/>
+    <text x="181" y="155" text-anchor="middle" fill="#29443D" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="1">ESP32-S3</text>
+    <text x="181" y="174" text-anchor="middle" fill="#53675C" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" letter-spacing="2">WROOM</text>
+
+    <!-- USB-C connector at the lower edge -->
+    <rect x="143" y="278" width="76" height="34" rx="7" fill="#AEB8B1" stroke="#E5E6DE" stroke-width="1.5"/>
+    <rect x="157" y="288" width="48" height="13" rx="6.5" fill="#354A43"/>
+    <path d="M165 294.5H197" stroke="#A9B6AC" stroke-width="1.2"/>
+
+    <!-- Pin rows -->
+    <g fill="#D5B96B" stroke="#E9D49B" stroke-width=".6">
+      <rect x="3" y="83" width="15" height="7" rx="1"/><rect x="3" y="105" width="15" height="7" rx="1"/>
+      <rect x="3" y="127" width="15" height="7" rx="1"/><rect x="3" y="149" width="15" height="7" rx="1"/>
+      <rect x="3" y="171" width="15" height="7" rx="1"/><rect x="3" y="193" width="15" height="7" rx="1"/>
+      <rect x="3" y="215" width="15" height="7" rx="1"/><rect x="3" y="237" width="15" height="7" rx="1"/>
+      <rect x="342" y="83" width="15" height="7" rx="1"/><rect x="342" y="105" width="15" height="7" rx="1"/>
+      <rect x="342" y="127" width="15" height="7" rx="1"/><rect x="342" y="149" width="15" height="7" rx="1"/>
+      <rect x="342" y="171" width="15" height="7" rx="1"/><rect x="342" y="193" width="15" height="7" rx="1"/>
+      <rect x="342" y="215" width="15" height="7" rx="1"/><rect x="342" y="237" width="15" height="7" rx="1"/>
+    </g>
+
+    <!-- Small real-board details -->
+    <g fill="none" stroke="#8EB3A1" stroke-width="1.4" stroke-linecap="round" opacity=".9">
+      <path d="M27 96H63V116H86"/><path d="M27 226H66V209H83"/>
+      <path d="M277 104H311V91H330"/><path d="M276 225H310V240H330"/>
+      <path d="M67 47H91V60H105"/><path d="M259 64H287V52H309"/>
+    </g>
+    <g fill="#E66B42">
+      <circle cx="64" cy="116" r="3.2"/><circle cx="311" cy="91" r="3.2"/>
+    </g>
+    <g fill="#C8D7C8" font-family="Arial, Helvetica, sans-serif" font-size="7.5" font-weight="700" letter-spacing=".8">
+      <text x="27" y="75">GPIO</text><text x="292" y="75">3V3</text>
+      <text x="27" y="260">GND</text><text x="294" y="260">UART</text>
+    </g>
+
+    <!-- Power LED and tactile buttons -->
+    <circle cx="62" cy="150" r="5" fill="#E66B42" stroke="#F4A17F" stroke-width="1.4"/>
+    <circle cx="62" cy="150" r="1.7" fill="#FFE5C9"/>
+    <rect x="54" y="177" width="22" height="16" rx="3" fill="#AEB9AD" stroke="#DCE2D6" stroke-width="1"/>
+    <rect x="54" y="202" width="22" height="16" rx="3" fill="#AEB9AD" stroke="#DCE2D6" stroke-width="1"/>
+    <text x="65" y="188" text-anchor="middle" fill="#344B41" font-family="Arial, Helvetica, sans-serif" font-size="6.5" font-weight="700">EN</text>
+    <text x="65" y="213" text-anchor="middle" fill="#344B41" font-family="Arial, Helvetica, sans-serif" font-size="6.5" font-weight="700">BOOT</text>
+  </g>
+
+  <!-- Two signal arcs give the board a little life, kept deliberately quiet -->
+  <g fill="none" stroke="#E66B42" stroke-width="2" stroke-linecap="round">
+    <path d="M1197 104Q1220 126 1197 148"/>
+    <path d="M1210 92Q1246 126 1210 160" stroke-width="1.4" opacity=".65"/>
+  </g>
+  <circle cx="1187" cy="126" r="3.5" fill="#E66B42"/>
+
+  <!-- Small footer note -->
+  <g font-family="Arial, Helvetica, sans-serif" fill="#8A9389" font-size="9" font-weight="700" letter-spacing="1.4">
+    <text x="661" y="322">IDENTIFY  ·  CONFIGURE  ·  BUILD</text>
+    <text x="1198" y="322" text-anchor="end">S3</text>
+  </g>
+</svg>
