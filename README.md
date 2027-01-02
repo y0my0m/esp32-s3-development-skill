@@ -23,19 +23,12 @@ Install the skill with the [Skills CLI](https://www.skills.sh/docs/cli):
 npx skills add y0my0m/esp32-s3-development --skill esp32-s3-development
 ```
 
+Review the skill files before enabling them in an agent. The CLI installs this repository's skill files; the install process does not require connecting to a board or running the bundled helpers.
+
 To install for every agent supported by the CLI:
 
 ```sh
 npx skills add y0my0m/esp32-s3-development --skill esp32-s3-development --agent '*'
-```
-
-Or give this to an agent that can access GitHub:
-
-```text
-Install the ESP32-S3 Development skill from:
-https://github.com/y0my0m/esp32-s3-development
-
-Use the Skills CLI when available. Otherwise follow the agent's current skill format and install SKILL.md, references/, and scripts/ together in a folder named esp32-s3-development. Check for an existing copy and show differences before replacing it. Install the files only; do not probe a board or download documentation during installation. Confirm the installed path and supporting files.
 ```
 
 ## What it helps with
